@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Eventos{% endblock %}
+
+{% block main %}
+<h1>Próximos eventos</h1>
+
+<p><a href="{% url 'create' %}">Novo evento</a></p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Data</th>
+            <th>Capacidade</th>
+            <th>Online</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for event in events %}
+            <tr>
+                <td>
+                    <a href="{% url 'event_detalhe' event.pk %}">{{ event.title }}</a>
+                </td>
+                <td>{{ event.date|date:"d/m/Y" }}</td>
+                <td>{{ event.capacity }}</td>
+                <td>{{ event.is_online|yesno:"Sim,Não" }}</td>
+                <td>
+                    <a href="{% url 'event_update' event.pk %}">Editar</a>
+                    <a href="{% url 'event_delete' event.pk %}">Excluir</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="5">Nenhum evento encontrado.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

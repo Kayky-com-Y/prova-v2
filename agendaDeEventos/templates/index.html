@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Eventos{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/index.css' %}">
+{% endblock %}
+
+{% block main %}
+<div class="eventos-page">
+
+    <h1>Eventos</h1>
+
+    <div class="filtros">
+        <a href="{% url 'index' %}"
+           class="filtro {% if not categoria_selecionada %}ativo{% endif %}">
+            Todas
+        </a>
+        {% for categoria in categorias %}
+            <a href="?categoria={{ categoria.id }}"
+               class="filtro {% if categoria.id == categoria_selecionada %}ativo{% endif %}">
+                {{ categoria.nome }}
+            </a>
+        {% endfor %}
+    </div>
+
+    <div class="cards">
+        {% for evento in eventos %}
+            <div class="card">
+                <h2>
+                    <a href="{% url 'evento_detalhes' evento.id %}">{{ evento.titulo }}</a>
+                </h2>
+
+                <p class="data">{{ evento.inicio|date:"d/m/Y H:i" }}</p>
+
+                <p class="local">
+                    <a href="{% url 'local' evento.Local.id %}">{{ evento.Local.nome }}</a>
+                </p>
+
+                <div class="tags">
+                    {% for categoria in evento.categoria.all %}
+                        <span class="tag">{{ categoria.nome }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        {% empty %}
+            <p class="vazio">Nenhum evento encontrado.</p>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

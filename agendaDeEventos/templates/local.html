@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ local.nome }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/local.css' %}">
+{% endblock %}
+
+{% block main %}
+<div class="local-page">
+
+    <a href="{% url 'index' %}" class="voltar">← Voltar aos eventos</a>
+
+    <h1>{{ local.nome }}</h1>
+
+    <section class="local-dados">
+        <div class="dado">
+            <label>Endereço:</label>
+            <span>{{ local.endereço }}</span>
+        </div>
+
+        <div class="dado">
+            <label>Capacidade:</label>
+            <span>{{ capacidade }} pessoas</span>
+        </div>
+    </section>
+
+    <section class="local-eventos">
+        <h2>Eventos neste local</h2>
+
+        <div class="cards">
+            {% for evento in eventos %}
+                <div class="card">
+                    <h3>
+                        <a href="{% url 'evento_detalhes' evento.id %}">{{ evento.titulo }}</a>
+                    </h3>
+                    <p class="data">{{ evento.inicio|date:"d/m/Y H:i" }}</p>
+                    <p class="vagas">Vagas restantes: {{ evento.vagas_restantes }}</p>
+                </div>
+            {% empty %}
+                <p class="vazio">Nenhum evento neste local.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+</div>
+{% endblock %}

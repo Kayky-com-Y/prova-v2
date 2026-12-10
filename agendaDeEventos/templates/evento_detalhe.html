@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ evento.titulo }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/evento_detalhes.css' %}">
+{% endblock %}
+
+{% block main %}
+<div class="evento-page">
+
+    <a href="{% url 'index' %}" class="voltar">← Voltar aos eventos</a>
+
+    <h1>{{ evento.titulo }}</h1>
+
+    <section class="evento-dados">
+
+        {% if evento.banner %}
+            <img src="{{ evento.banner.url }}" alt="Banner de {{ evento.titulo }}">
+        {% endif %}
+        <div class="dado">
+            <label>Início:</label>
+            <span>{{ evento.inicio|date:"d/m/Y H:i" }}</span>
+        </div>
+
+        <div class="dado">
+            <label>Fim:</label>
+            <span>{{ evento.fim|date:"d/m/Y H:i" }}</span>
+        </div>
+
+        <div class="dado">
+            <label>Local:</label>
+            <span>
+                <a href="{% url 'local' evento.Local.id %}">{{ evento.Local.nome }}</a>
+            </span>
+        </div>
+
+        <div class="dado">
+            <label>Inscritos:</label>
+            <span>{{ evento.inscritos.count }}</span>
+        </div>
+
+        <div class="dado">
+            <label>Vagas restantes:</label>
+            <span>{{ vagas_restantes }}</span>
+        </div>
+
+        <div class="dado">
+            <label>Categorias:</label>
+            <span>
+                {% for categoria in evento.categoria.all %}
+                    <span class="tag">{{ categoria.nome }}</span>
+                {% empty %}
+                    Sem categoria
+                {% endfor %}
+            </span>
+        </div>
+    </section>
+
+    <section class="evento-descricao">
+        <h2>Descrição</h2>
+        <p>{{ evento.descricao }}</p>
+    </section>
+
+    <section class="evento-atividades">
+        <h2>Programação</h2>
+        <table class="tabela">
+            <thead>
+                <tr>
+                    <th>Horário</th>
+                    <th>Atividade</th>
+                    <th>Palestrante</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for atividade in atividades %}
+                    <tr>
+                        <td>{{ atividade.horario|time:"H:i" }}</td>
+                        <td>{{ atividade.titulo }}</td>
+                        <td>{{ atividade.palestrante }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="3">Nenhuma atividade cadastrada.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <section class="evento-relatorio">
+        <h2>Relatório</h2>
+        {% if relatorio %}
+            <p><strong>Presentes:</strong> {{ relatorio.presentes }}</p>
+            {% if relatorio.observacoes %}
+                <p><strong>Observações:</strong> {{ relatorio.observacoes }}</p>
+            {% endif %}
+        {% else %}
+            <p class="vazio">Relatório ainda não enviado.</p>
+        {% endif %}
+    </section>
+
+</div>
+{% endblock %}

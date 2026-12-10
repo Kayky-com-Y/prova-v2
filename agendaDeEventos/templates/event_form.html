@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Evento form{% endblock %}
+
+{% block main %}
+<div class="form-page">
+
+    <h1>{% if object %}Editar evento{% else %}Novo evento{% endif %}</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="erros-gerais">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="campo">
+            <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+            {{ form.title }}
+            {% for erro in form.title.errors %}
+                <p class="erro">{{ erro }}</p>
+            {% endfor %}
+        </div>
+
+        <div class="campo">
+            <label for="{{ form.date.id_for_label }}">{{ form.date.label }}</label>
+            {{ form.date }}
+            {% for erro in form.date.errors %}
+                <p class="erro">{{ erro }}</p>
+            {% endfor %}
+        </div>
+
+        <div class="campo">
+            <label for="{{ form.capacity.id_for_label }}">{{ form.capacity.label }}</label>
+            {{ form.capacity }}
+            {% for erro in form.capacity.errors %}
+                <p class="erro">{{ erro }}</p>
+            {% endfor %}
+        </div>
+
+        <div class="campo campo-check">
+            {{ form.is_online }}
+            <label for="{{ form.is_online.id_for_label }}">{{ form.is_online.label }}</label>
+            {% for erro in form.is_online.errors %}
+                <p class="erro">{{ erro }}</p>
+            {% endfor %}
+        </div>
+
+        <div class="campo">
+            <label for="{{ form.banner.id_for_label }}">{{ form.banner.label }}</label>
+            {{ form.banner }}
+            {% for erro in form.banner.errors %}
+                <p class="erro">{{ erro }}</p>
+            {% endfor %}
+        </div>
+
+        <div class="campo">
+            <label for="{{ form.link.id_for_label }}">{{ form.link.label }}</label>
+            {{ form.link }}
+            {% for erro in form.link.errors %}
+                <p class="erro">{{ erro }}</p>
+            {% endfor %}
+        </div>
+
+
+        <h2>Ingressos</h2>
+
+            {{ formset.management_form }}
+            {{ formset.non_form_errors }}
+
+            {% for f in formset %}
+                <div class="ingresso">
+                    {{ f.id }}
+                    {{ f.non_field_errors }}
+
+                    <div class="campo">
+                        {{ f.nome.label_tag }} {{ f.nome }}
+                        {{ f.nome.errors }}
+                    </div>
+
+                    <div class="campo">
+                        {{ f.preco.label_tag }} {{ f.preco }}
+                        {{ f.preco.errors }}
+                    </div>
+
+                    {% if f.instance.pk %}
+                        <div class="campo">
+                            {{ f.DELETE }}
+                            <label for="{{ f.DELETE.id_for_label }}">Excluir</label>
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        <button type="submit">Salvar</button>
+    </form>
+
+</div>
+{% endblock %}
+
+<!------ coloca todos
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Salvar</button>
+</form>
+>

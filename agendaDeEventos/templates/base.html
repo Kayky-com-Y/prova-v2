@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Eventos{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav>
+        {% if user.is_authenticated %}
+            <span>{{ user.get_username }}</span>
+
+            <form method="post" action="{% url 'users:logout' %}" style="display:inline">
+                {% csrf_token %}
+                <button type="submit">Sair</button>
+            </form>
+        {% else %}
+            <a href="{% url 'users:login' %}">Entrar</a>
+            <a href="{% url 'users:signup' %}">Cadastre-se</a>
+        {% endif %}
+    </nav>
+
+    <header class="topo">
+        <a href="{% url 'index' %}" class="logo">Eventos</a>
+    </header>
+
+    <main class="conteudo">
+        {% block main %}{% endblock %}
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Entrar{% endblock %}
+
+{% block main %}
+<h1>Entrar</h1>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {{ form.as_p }}
+    <button type="submit">Entrar</button>
+</form>
+
+<p>Não tem conta? <a href="{% url 'users:signup' %}">Cadastre-se</a></p>
+{% endblock %}

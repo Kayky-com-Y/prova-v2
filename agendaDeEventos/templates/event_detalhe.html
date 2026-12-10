@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ event.title }}{% endblock %}
+
+{% block main %}
+<h1>{{ event.title }}</h1>
+
+{% if event.banner %}
+    <img src="{{ event.banner.url }}" width="400" alt="{{ event.title }}">
+{% endif %}
+
+<ul>
+    <li><strong>Data:</strong> {{ event.date|date:"d/m/Y" }}</li>
+    <li><strong>Capacidade:</strong> {{ event.capacity }}</li>
+    <li><strong>Online:</strong> {{ event.is_online|yesno:"Sim,Não" }}</li>
+    {% if event.is_online and event.link %}
+        <li><strong>Link:</strong> <a href="{{ event.link }}" target="_blank">{{ event.link }}</a></li>
+    {% endif %}
+</ul>
+
+<p>
+    {% if user == event.author %}
+        <a href="{% url 'event_update' event.pk %}">Editar</a>
+        <a href="{% url 'event_delete' event.pk %}">Excluir</a>
+    {% endif %}
+    <a href="{% url 'event_list' %}">Voltar</a>
+</p>
+
+<h2>Ingressos</h2>
+
+<ul>
+    {% for ingresso in event.ingressos.all %}
+        <li>{{ ingresso.nome }}, R$ {{ ingresso.preco|floatformat:2 }}</li>
+    {% empty %}
+        <li>Nenhum ingresso cadastrado.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
