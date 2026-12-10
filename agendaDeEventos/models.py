@@ -3,6 +3,8 @@ from django.db import models
 from django.core.validators import MinLengthValidator, MinValueValidator, MaxValueValidator, FileExtensionValidator
 from .validators import validate_future_date, validate_file_size
 
+## EmailValidator
+
 from django.conf import settings
 
 class Event(models.Model):
@@ -12,6 +14,8 @@ class Event(models.Model):
     is_online = models.BooleanField(default=False)
     link = models.URLField(blank=True)
     banner = models.ImageField(upload_to="imagem/", blank=True, null=True, validators=[validate_file_size, FileExtensionValidator(allowed_extensions=['jpg', 'jpeg', 'png'])])
+
+    ##FileField
 
     author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="events",)
 

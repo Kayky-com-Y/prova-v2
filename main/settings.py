@@ -136,3 +136,7 @@ MEDIA_ROOT = BASE_DIR / "media"
 LOGIN_URL = "users:login"
 LOGIN_REDIRECT_URL = "event_list" ### mudar
 LOGOUT_REDIRECT_URL = "users:login"
+
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]

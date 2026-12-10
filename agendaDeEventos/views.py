@@ -7,7 +7,6 @@ from django.utils import timezone
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.urls import reverse_lazy, reverse
 
-from django.contrib.auth.mixins import LoginRequiredMixin
 
 from .forms import EventModelForm, IngressoFormSet
 
